@@ -1,8 +1,8 @@
 """
 To clear any confusion,
-"Encoding" shifts ASCII character number left
-"Decoding" shifts ASCII character number right
-Program will default to english letters & numbers only (0 -> 128)
+"Encoding" shifts ASCII character number right
+"Decoding" shifts ASCII character number left
+Program will default to english letters & numbers only (32 -> 128)
 """
 # The amount the ASCII code will shift
 CYCLES = 5
@@ -12,16 +12,14 @@ MIN_ASCII = 32
 
 def check_overflow(char):
     if ord(char) + CYCLES > MAX_ASCII:
-        cycle_difference = ord(char) + CYCLES - MAX_ASCII - 1
-        print(f"{chr(MAX_ASCII + cycle_difference)}, {MAX_ASCII + cycle_difference}")
+        cycle_difference = (ord(char) + CYCLES) - MAX_ASCII - 1
         return chr(MIN_ASCII + cycle_difference)
     else:
         return chr(ord(char) + CYCLES)
 
 def check_underflow(char):
     if ord(char) - CYCLES < MIN_ASCII:
-        cycle_difference = MIN_ASCII - (ord(char) - CYCLES)
-        print(f"{chr(MAX_ASCII - cycle_difference)}, {MAX_ASCII - cycle_difference}")
+        cycle_difference = MIN_ASCII - (ord(char) - CYCLES) - 1
         return chr(MAX_ASCII - cycle_difference)
     else:
         return chr(ord(char) - CYCLES)
@@ -86,15 +84,16 @@ while True:
                 # Iterate through each line of our stored data
                 for line in content_table:
 
-                    # List comprehension, loop through each character
-                    # and shift it based on Cycles
+                    # Map function, go through the string as a list
+                    # and shift individual characters based on Cycles
+                    # and turn it into a list
                     new_line = "".join(list(map(check_underflow, list(line))))
 
                     # Write the new line into the file
                     file.write(new_line + "\n")
 
-                    # Print an affirmation confirming the operation was successful
-                    print("Operation Finished.")
+                # Print an affirmation confirming the operation was successful
+                print("Operation Finished.")
 
 
         else:
@@ -102,8 +101,9 @@ while True:
                 # Iterate through each line of our stored data
                 for line in content_table:
                     
-                    # List comprehension, loop through each character
-                    # and shift it based on Cycles
+                    # Map function, go through the string as a list
+                    # and shift individual characters based on Cycles
+                    # and turn it into a list
                     new_line = "".join(list(map(check_overflow, list(line))))
 
                     # Write the new line into the file
